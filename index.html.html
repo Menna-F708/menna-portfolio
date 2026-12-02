@@ -1529,7 +1529,7 @@
       }
       @media (max-width: 800px) {
         :root {
-          --cw: 84px;
+          --cw: 108px;
         }
         #say {
           font-size: 0.78rem;
@@ -2108,7 +2108,7 @@
             ? Math.max(112, yf * vh - me.offsetHeight * 0.45)
             : vh -
               me.offsetHeight * 0.7 -
-              100 +
+              140 +
               Math.sin(p * Math.PI * 3) * (dsk ? 0.06 : 0.04) * vh;
           prog.style.transform = "scaleX(" + p + ")";
           /* parallax */
@@ -2152,7 +2152,7 @@
           return s === "r" ? innerWidth + 12 : -me.offsetWidth - 12;
         }
         function peek(s) {
-          return s === "r" ? innerWidth - me.offsetWidth + 24 : -24;
+          return s === "r" ? innerWidth - me.offsetWidth + 28 : -28;
         }
         function loop() {
           var gx = hold ? hid(side) : peek(side);
