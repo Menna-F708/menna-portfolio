@@ -2108,7 +2108,7 @@
             ? Math.max(112, yf * vh - me.offsetHeight * 0.45)
             : vh -
               me.offsetHeight * 0.7 -
-              160 +
+              170 +
               Math.sin(p * Math.PI * 3) * (dsk ? 0.06 : 0.04) * vh;
           prog.style.transform = "scaleX(" + p + ")";
           /* parallax */
@@ -2151,8 +2151,8 @@
         function hid(s) {
           return s === "r" ? innerWidth + 12 : -me.offsetWidth - 12;
         }
-        function peek(s) {
-          return s === "r" ? innerWidth - me.offsetWidth + 26 : -26;
+        function peek(s) { 
+          return s === "r" ? innerWidth - me.offsetWidth + 25 : -25;
         }
         function loop() {
           var gx = hold ? hid(side) : peek(side);
