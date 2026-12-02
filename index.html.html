@@ -11,7 +11,27 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600&display=swap"
     />
+    
     <style>
+      .ol {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: calc(100% + 20px);
+  max-width: none;
+  padding: 10px;
+  box-sizing: border-box;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px #d4202e) drop-shadow(0 0 4px #d4202e);
+  -webkit-mask-image: linear-gradient(#000 40%, transparent 62%);
+  mask-image: linear-gradient(#000 40%, transparent 62%);
+  animation: shine 2.6s ease-in-out infinite alternate;
+}
+@keyframes shine {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
       :root {
         --ink: #160b0c;
         --cream: #fff4f0;
@@ -1193,9 +1213,9 @@
       }
 
       /* v3 */
-      #pic {
-        filter: none !important;
-      }
+       #pic {
+  filter: none !important;
+}
       #me::before {
         display: none;
       }
@@ -2151,9 +2171,10 @@
         function hid(s) {
           return s === "r" ? innerWidth + 12 : -me.offsetWidth - 12;
         }
-        function peek(s) { 
-          return s === "r" ? innerWidth - me.offsetWidth + 24 : -24;
-        }
+       function peek(s) {
+  var d = innerWidth > 800 ? -40 : -24;
+  return s === "r" ? innerWidth - me.offsetWidth - d : d;
+}
         function loop() {
           var gx = hold ? hid(side) : peek(side);
           if (cx === null) {
@@ -2172,6 +2193,9 @@
             "scaleX(" + (side === "r" ? 1 : -1) + ") rotate(" + tilt + "deg)";
           requestAnimationFrame(loop);
         }
+        var im = $("pic"), ol = im.cloneNode();
+ol.id = ""; ol.className = "ol"; ol.setAttribute("aria-hidden", "true");
+im.parentNode.insertBefore(ol, im);
         function goTo(s, txt, y) {
           yf = y;
           if (s === side && !hold) {
